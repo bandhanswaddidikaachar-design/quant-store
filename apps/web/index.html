@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>QuantStore — Mini-App Marketplace &amp; QuantOfficial Portal</title>
+  <meta name="description" content="Verified QuantMini Mini-Apps, MCP Skills, QuantOfficial KYC Directory, and Ed25519 Trust Operations.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header Chrome -->
+    <header class="topbar" role="banner">
+      <div class="topbar-inner">
+        <div class="brand-cluster">
+          <a href="#discover" class="brand-link" data-nav="discover" aria-label="QuantStore Home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L20 5.5V11.5C20 16.8 16.5 20.8 12 22C7.5 20.8 4 16.8 4 11.5V5.5L12 2Z"/>
+                <path d="M8.5 12.2L10.8 14.5L15.8 9.5"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">QuantStore</span>
+              <span class="brand-sub">Mini-App &amp; Official Portal</span>
+            </span>
+          </a>
+        </div>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <button type="button" class="nav-tab is-active" data-tab="discover" aria-selected="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+            <span>Discover</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="official" aria-selected="false">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+            <span>QuantOfficial</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="ops" aria-selected="false">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+              <path d="M12 8v4"/>
+              <path d="M12 16h.01"/>
+            </svg>
+            <span>Review &amp; Trust Ops</span>
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button type="button" id="cmdk-trigger" class="cmdk-button" aria-label="Open command search">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <span class="cmdk-placeholder">Search store, skills, CRL...</span>
+            <kbd class="kbd-chip" id="cmdk-shortcut-hint">Cmd K</kbd>
+          </button>
+
+          <button type="button" id="refresh-all-btn" class="icon-btn" title="Refresh live registry data" aria-label="Refresh live registry data">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+              <path d="M21 3v6h-6"/>
+            </svg>
+          </button>
+
+          <button type="button" id="theme-toggle-btn" class="icon-btn" title="Toggle light and dark theme" aria-label="Toggle light and dark theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Registry Telemetry Strip -->
+    <div class="status-strip" role="status" aria-live="polite">
+      <div class="status-strip-inner">
+        <div class="registry-health">
+          <span class="health-dot" id="health-dot" aria-hidden="true"></span>
+          <span class="health-label" id="health-label">Connecting to store-registry...</span>
+          <span class="mono-pill" id="health-journal">SQLite WAL</span>
+        </div>
+        <div class="telemetry-metrics tabular-nums">
+          <span class="metric-item">
+            <span class="metric-label">Published</span>
+            <strong id="stat-published">0</strong>
+          </span>
+          <span class="metric-divider" aria-hidden="true"></span>
+          <span class="metric-item">
+            <span class="metric-label">Official</span>
+            <strong id="stat-official">0</strong>
+          </span>
+          <span class="metric-divider" aria-hidden="true"></span>
+          <span class="metric-item">
+            <span class="metric-label">Submissions</span>
+            <strong id="stat-submissions">0</strong>
+          </span>
+          <span class="metric-divider" aria-hidden="true"></span>
+          <span class="metric-item">
+            <span class="metric-label">CRL Entries</span>
+            <strong id="stat-crl">0</strong>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Views -->
+    <main class="main-container" id="main-content">
+      <!-- TAB 1: QuantStore Discovery Gallery -->
+      <section id="view-discover" class="view-section is-active" aria-labelledby="discover-heading">
+        <div class="section-hero">
+          <div class="hero-copy">
+            <span class="eyebrow-badge">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2L20 5.5V11.5C20 16.8 16.5 20.8 12 22C7.5 20.8 4 16.8 4 11.5V5.5L12 2Z"/>
+                <path d="M8.5 12.2L10.8 14.5L15.8 9.5"/>
+              </svg>
+              Ed25519 Signed &amp; Sandbox Verified
+            </span>
+            <h1 id="discover-heading">QuantStore Discovery</h1>
+            <p class="hero-subtitle">Browse cryptographically verified QuantMini Mini-Apps and Quanti AI MCP Skills with explicit capability manifests and fail-closed QuantChat launch.</p>
+          </div>
+          <div class="hero-search-panel">
+            <label for="discover-search" class="sr-only">Search Mini-Apps and MCP Skills</label>
+            <div class="search-field">
+              <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="M21 21l-4.35-4.35"/>
+              </svg>
+              <input id="discover-search" type="search" placeholder="Search apps, MCP tools, permissions, or publishers..." autocomplete="off">
+              <button type="button" id="discover-search-clear" class="clear-btn" hidden aria-label="Clear search">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+              </button>
+            </div>
+            <div class="filter-controls">
+              <div class="segmented-group" role="group" aria-label="Listing type filter">
+                <button type="button" class="seg-btn is-active" data-listing-type="">All</button>
+                <button type="button" class="seg-btn" data-listing-type="mini_app">Mini-Apps</button>
+                <button type="button" class="seg-btn" data-listing-type="mcp_skill">MCP Skills</button>
+              </div>
+              <label class="toggle-chip">
+                <input type="checkbox" id="filter-official-only">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+                <span>Verified Official Only</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Rail -->
+        <div class="category-rail-wrap">
+          <div class="category-rail" id="category-rail" role="tablist" aria-label="Categories"></div>
+        </div>
+
+        <div class="results-toolbar">
+          <span class="results-count tabular-nums" id="discover-count">Loading listings...</span>
+          <span class="results-hint">Click any card to inspect full manifest, CSP, and Ed25519 signature</span>
+        </div>
+
+        <div class="listings-grid" id="listings-grid" aria-live="polite"></div>
+      </section>
+
+      <!-- TAB 2: QuantOfficial Directory -->
+      <section id="view-official" class="view-section" aria-labelledby="official-heading" hidden>
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow-badge">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+              QuantTrust Authority · Fail-Closed KYC
+            </span>
+            <h1 id="official-heading">QuantOfficial Directory</h1>
+            <p class="hero-subtitle">Verified businesses, creators, media outlets, and government entities backed by QuantTrust KYC status and scoped messaging entitlements.</p>
+          </div>
+          <button type="button" id="open-official-apply-btn" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span>Apply for Official Account</span>
+          </button>
+        </div>
+
+        <div class="toolbar-card">
+          <div class="search-field search-field-compact">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input id="official-search" type="search" placeholder="Filter by display name, @handle, or category..." autocomplete="off">
+          </div>
+          <div class="toolbar-selects">
+            <label class="select-group">
+              <span class="sr-only">Account type</span>
+              <select id="official-type-filter">
+                <option value="">All account types</option>
+                <option value="business">Business</option>
+                <option value="creator">Creator</option>
+                <option value="media">Media</option>
+                <option value="government">Government</option>
+              </select>
+            </label>
+            <label class="select-group">
+              <span class="sr-only">Lifecycle state</span>
+              <select id="official-state-filter">
+                <option value="">All KYC states</option>
+                <option value="VERIFIED_OFFICIAL">Verified Official</option>
+                <option value="PENDING_KYC">Pending KYC</option>
+                <option value="SUSPENDED">Suspended</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="results-toolbar">
+          <span class="results-count tabular-nums" id="official-count">Loading official accounts...</span>
+          <span class="results-hint">Accounts below QuantTrust threshold always fail closed as UNVERIFIED</span>
+        </div>
+
+        <div class="official-grid" id="official-grid" aria-live="polite"></div>
+      </section>
+
+      <!-- TAB 3: Review & Trust Ops -->
+      <section id="view-ops" class="view-section" aria-labelledby="ops-heading" hidden>
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow-badge eyebrow-warning">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+                <path d="M12 8v4M12 16h.01"/>
+              </svg>
+              Trust &amp; Safety Governance Console
+            </span>
+            <h1 id="ops-heading">Review Pipeline &amp; L1–L4 CRL Ops</h1>
+            <p class="hero-subtitle">Enforce the 4-stage Mini-App review state machine, audit Ed25519 JWKS keys, and monitor or emit L1–L4 revocation kill-switch entries.</p>
+          </div>
+          <button type="button" id="open-revoke-modal-btn" class="btn btn-danger">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M4.93 4.93l14.14 14.14"/>
+            </svg>
+            <span>Issue CRL Revocation</span>
+          </button>
+        </div>
+
+        <!-- 4-Stage Pipeline Stepper -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>Submission Review Pipeline</h2>
+              <p class="panel-desc">Deterministic state machine: SUBMITTED &rarr; AUTOMATED_SCAN &rarr; IN_REVIEW &rarr; APPROVED_PUBLISHED (or REJECTED).</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="pipeline-reset-filter-btn">Show All States</button>
+          </div>
+
+          <div class="pipeline-stepper" id="pipeline-stepper" role="group" aria-label="Pipeline stage filters">
+            <button type="button" class="stage-node" data-stage="SUBMITTED">
+              <span class="stage-step">01</span>
+              <span class="stage-name">SUBMITTED</span>
+              <strong class="stage-count tabular-nums" id="stage-count-SUBMITTED">0</strong>
+            </button>
+            <span class="stage-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </span>
+            <button type="button" class="stage-node" data-stage="AUTOMATED_SCAN">
+              <span class="stage-step">02</span>
+              <span class="stage-name">AUTOMATED_SCAN</span>
+              <strong class="stage-count tabular-nums" id="stage-count-AUTOMATED_SCAN">0</strong>
+            </button>
+            <span class="stage-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </span>
+            <button type="button" class="stage-node" data-stage="IN_REVIEW">
+              <span class="stage-step">03</span>
+              <span class="stage-name">IN_REVIEW</span>
+              <strong class="stage-count tabular-nums" id="stage-count-IN_REVIEW">0</strong>
+            </button>
+            <span class="stage-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </span>
+            <button type="button" class="stage-node stage-node-success" data-stage="APPROVED_PUBLISHED">
+              <span class="stage-step">04</span>
+              <span class="stage-name">APPROVED_PUBLISHED</span>
+              <strong class="stage-count tabular-nums" id="stage-count-APPROVED_PUBLISHED">0</strong>
+            </button>
+            <button type="button" class="stage-node stage-node-danger" data-stage="REJECTED">
+              <span class="stage-step">HALT</span>
+              <span class="stage-name">REJECTED</span>
+              <strong class="stage-count tabular-nums" id="stage-count-REJECTED">0</strong>
+            </button>
+          </div>
+
+          <div class="submissions-list" id="submissions-list" aria-live="polite"></div>
+        </div>
+
+        <!-- L1-L4 CRL Revocation Viewer -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>L1–L4 Certificate &amp; App Revocation List (CRL)</h2>
+              <p class="panel-desc">Live feed served at <code>GET /v1/crl</code> and consumed by <code>QuantMiniBroker</code>. L3_KILL &amp; L4_PURGE require dual-control (2 distinct operators).</p>
+            </div>
+            <div class="crl-filter-pills" id="crl-filter-pills" role="group" aria-label="Filter CRL by severity level">
+              <button type="button" class="pill-btn is-active" data-crl-level="">All</button>
+              <button type="button" class="pill-btn" data-crl-level="L1_UNLIST">L1 Unlist</button>
+              <button type="button" class="pill-btn" data-crl-level="L2_SUSPEND">L2 Suspend</button>
+              <button type="button" class="pill-btn" data-crl-level="L3_KILL">L3 Kill</button>
+              <button type="button" class="pill-btn" data-crl-level="L4_PURGE">L4 Purge</button>
+            </div>
+          </div>
+
+          <div class="crl-legend">
+            <div class="legend-item"><span class="badge badge-l1">L1_UNLIST</span><span>Hidden from store search; existing installs continue</span></div>
+            <div class="legend-item"><span class="badge badge-l2">L2_SUSPEND</span><span>New installs blocked; neutral runtime notice</span></div>
+            <div class="legend-item"><span class="badge badge-l3">L3_KILL</span><span>Immediate launch refusal; dual-control required</span></div>
+            <div class="legend-item"><span class="badge badge-l4">L4_PURGE</span><span>Storage wipe + JWKS key revocation; dual-control required</span></div>
+          </div>
+
+          <div class="crl-list" id="crl-list" aria-live="polite"></div>
+        </div>
+
+        <!-- Secondary Ops Grid: Pinned JWKS & Audit Trail -->
+        <div class="ops-secondary-grid">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h3>Pinned Ed25519 JWKS</h3>
+                <p class="panel-desc">Active and revoked developer leaf keys from <code>GET /v1/jwks</code>.</p>
+              </div>
+              <span class="mono-pill tabular-nums" id="jwks-count">0 keys</span>
+            </div>
+            <div class="compact-list" id="jwks-list"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h3>Governance Audit Stream</h3>
+                <p class="panel-desc">Append-only events from <code>GET /v1/audit</code>.</p>
+              </div>
+              <span class="mono-pill tabular-nums" id="audit-count">0 events</span>
+            </div>
+            <div class="compact-list" id="audit-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile 390x844 Bottom Tab Bar -->
+    <nav class="mobile-tabbar" aria-label="Mobile navigation">
+      <button type="button" class="mobile-tab is-active" data-tab="discover" aria-selected="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        <span>Discover</span>
+      </button>
+      <button type="button" class="mobile-tab" data-tab="official" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+        <span>Official</span>
+      </button>
+      <button type="button" class="mobile-tab" data-tab="ops" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+          <path d="M12 8v4M12 16h.01"/>
+        </svg>
+        <span>Trust Ops</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL 1: Cmd+K Command Palette -->
+  <div class="modal-backdrop" id="cmdk-modal" role="dialog" aria-modal="true" aria-labelledby="cmdk-title" hidden>
+    <div class="modal-sheet palette-sheet">
+      <h2 id="cmdk-title" class="sr-only">QuantStore Command Palette</h2>
+      <div class="palette-input-row">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input id="cmdk-input" type="text" placeholder="Jump to Mini-App, Official Account, CRL entry, or tab..." autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cmdk-results">
+        <kbd class="kbd-chip">Esc</kbd>
+      </div>
+      <div class="palette-results" id="cmdk-results" role="listbox"></div>
+      <div class="palette-footer">
+        <span><kbd class="kbd-chip">↑</kbd> <kbd class="kbd-chip">↓</kbd> Navigate</span>
+        <span><kbd class="kbd-chip">Enter</kbd> Select</span>
+        <span><kbd class="kbd-chip">Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Listing Detail Modal -->
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+    <div class="modal-sheet detail-sheet">
+      <div class="modal-header">
+        <h2 id="detail-title">Listing Details</h2>
+        <button type="button" class="icon-btn" data-close-modal="detail-modal" aria-label="Close detail modal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="detail-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Fail-Closed Explicit Consent Sheet for quantchat://mini/<app_id> Launch -->
+  <div class="modal-backdrop modal-backdrop-consent" id="consent-modal" role="dialog" aria-modal="true" aria-labelledby="consent-title" hidden>
+    <div class="modal-sheet consent-sheet">
+      <div class="modal-header consent-header">
+        <div class="consent-risk-row">
+          <span class="consent-risk-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </span>
+          <div>
+            <span class="consent-eyebrow">EXPLICIT RUNTIME CONSENT · FAIL-CLOSED</span>
+            <h2 id="consent-title">Launch in QuantChat</h2>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="consent-modal" aria-label="Deny and close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="consent-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Apply for QuantOfficial Account -->
+  <div class="modal-backdrop" id="official-apply-modal" role="dialog" aria-modal="true" aria-labelledby="official-apply-title" hidden>
+    <div class="modal-sheet form-sheet">
+      <div class="modal-header">
+        <h2 id="official-apply-title">Apply for QuantOfficial Account</h2>
+        <button type="button" class="icon-btn" data-close-modal="official-apply-modal" aria-label="Close application form">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="official-apply-form" class="modal-body form-grid">
+        <p class="form-note">New accounts enter <code>PENDING_KYC</code> (fail-closed, zero messaging entitlements) until verified by QuantTrust.</p>
+        <div class="field-row">
+          <label class="field">
+            <span>Display Name</span>
+            <input name="display_name" type="text" required maxlength="64" placeholder="CityBite Ltd">
+          </label>
+          <label class="field">
+            <span>Handle (lowercase)</span>
+            <input name="handle" type="text" required pattern="^[a-z][a-z0-9._-]{2,31}$" placeholder="citybite">
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>Organization ID</span>
+            <input name="org_id" type="text" required minlength="2" placeholder="org-citybite">
+          </label>
+          <label class="field">
+            <span>Account Type</span>
+            <select name="account_type" required>
+              <option value="business">Business (requires business/gov KYC)</option>
+              <option value="creator">Creator (requires basic+ KYC)</option>
+              <option value="media">Media (requires basic+ KYC)</option>
+              <option value="government">Government (requires government KYC)</option>
+            </select>
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>Category</span>
+            <input name="category" type="text" required minlength="2" placeholder="commerce">
+          </label>
+          <label class="field">
+            <span>KYC Reference (optional)</span>
+            <input name="kyc_reference" type="text" placeholder="qt-kyc-2026-001">
+          </label>
+        </div>
+        <label class="field">
+          <span>Public Description</span>
+          <textarea name="description" rows="2" placeholder="Official customer support and verified Mini-App publisher"></textarea>
+        </label>
+        <div class="form-error" id="official-apply-error" hidden></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close-modal="official-apply-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 5: Issue L1-L4 CRL Revocation -->
+  <div class="modal-backdrop" id="revoke-modal" role="dialog" aria-modal="true" aria-labelledby="revoke-title" hidden>
+    <div class="modal-sheet form-sheet">
+      <div class="modal-header">
+        <h2 id="revoke-title">Issue L1–L4 CRL Revocation</h2>
+        <button type="button" class="icon-btn" data-close-modal="revoke-modal" aria-label="Close revocation form">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="revoke-form" class="modal-body form-grid">
+        <p class="form-note">Immediately writes to <code>GET /v1/crl</code> and hides matching apps from QuantStore discovery. <code>L3_KILL</code> and <code>L4_PURGE</code> enforce dual-control (2 distinct operators).</p>
+        <div class="field-row">
+          <label class="field">
+            <span>Target Type</span>
+            <select name="target_type" required>
+              <option value="app_id">app_id</option>
+              <option value="kid">kid (Signing Key)</option>
+              <option value="developer_id">developer_id</option>
+              <option value="bundle_sha256">bundle_sha256</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Target ID</span>
+            <input name="target_id" type="text" required placeholder="city-bite">
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>Revocation Level</span>
+            <select name="level" id="revoke-level-select" required>
+              <option value="L1_UNLIST">L1_UNLIST (Hide from search)</option>
+              <option value="L2_SUSPEND">L2_SUSPEND (Block new installs)</option>
+              <option value="L3_KILL">L3_KILL (Immediate runtime stop — Dual Control)</option>
+              <option value="L4_PURGE">L4_PURGE (Storage wipe + key revoke — Dual Control)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Version (for app_id)</span>
+            <input name="version" type="text" value="*" placeholder="* or 2.4.1">
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>Operator 1 ID</span>
+            <input name="operator_1" type="text" required placeholder="op-trust-alice">
+          </label>
+          <label class="field" id="revoke-op2-field">
+            <span>Operator 2 ID (required for L3/L4)</span>
+            <input name="operator_2" type="text" placeholder="op-trust-bob">
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>Reason</span>
+            <input name="reason" type="text" required placeholder="Malware telemetry or policy violation">
+          </label>
+          <label class="field">
+            <span>Evidence Reference</span>
+            <input name="evidence_ref" type="text" placeholder="inc-2026-441">
+          </label>
+        </div>
+        <div class="form-error" id="revoke-error" hidden></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close-modal="revoke-modal">Cancel</button>
+          <button type="submit" class="btn btn-danger">Emit Revocation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 6: Human Review Decision Modal -->
+  <div class="modal-backdrop" id="review-modal" role="dialog" aria-modal="true" aria-labelledby="review-title" hidden>
+    <div class="modal-sheet form-sheet">
+      <div class="modal-header">
+        <h2 id="review-title">Review Submission</h2>
+        <button type="button" class="icon-btn" data-close-modal="review-modal" aria-label="Close review form">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="review-form" class="modal-body form-grid">
+        <input type="hidden" name="submission_id" id="review-submission-id">
+        <input type="hidden" name="decision" id="review-decision-value">
+        <p class="form-note" id="review-summary-note"></p>
+        <label class="field">
+          <span>Reviewer ID</span>
+          <input name="reviewer_id" type="text" required minlength="2" value="reviewer-trust-1">
+        </label>
+        <label class="field">
+          <span>Audit Rationale (minimum 10 characters)</span>
+          <textarea name="notes" rows="3" required minlength="10" placeholder="Verified Ed25519 signature, declared capabilities, and HTTPS egress compliance."></textarea>
+        </label>
+        <div class="form-error" id="review-error" hidden></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close-modal="review-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="review-submit-btn">Confirm Decision</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/app.mjs"></script>
+</body>
+</html>

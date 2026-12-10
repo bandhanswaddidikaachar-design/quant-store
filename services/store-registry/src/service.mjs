@@ -1255,6 +1255,49 @@ export class StoreRegistryService {
     return this.#buildPublicBadge(account, now);
   }
 
+  listOfficialAccounts({
+    lifecycleState = null,
+    accountType = null,
+    q = '',
+    now = Math.floor(Date.now() / 1000),
+  } = {}) {
+    const rows = this.store.listOfficialAccounts({ lifecycleState });
+    const queryLower = String(q ?? '').trim().toLowerCase();
+    let items = rows.map((row) => this.#buildPublicBadge(row, now));
+
+    if (accountType) {
+      items = items.filter((item) => item.account_type === accountType);
+    }
+
+    if (queryLower.length > 0) {
+      items = items.filter((item) => {
+        const haystack = [
+          item.account_id,
+          item.handle,
+          item.display_name,
+          item.account_type,
+          item.category,
+          item.description,
+          item.badge_tier,
+          item.quant_trust_status,
+        ]
+          .join(' ')
+          .toLowerCase();
+        return haystack.includes(queryLower);
+      });
+    }
+
+    items.sort((a, b) => {
+      if (a.verified !== b.verified) return a.verified ? -1 : 1;
+      return String(a.display_name ?? '').localeCompare(String(b.display_name ?? ''));
+    });
+
+    return {
+      count: items.length,
+      items,
+    };
+  }
+
   authorizeOfficialEntitlement(accountId, entitlement, { now = Math.floor(Date.now() / 1000) } = {}) {
     const account = this.store.getOfficialAccount(accountId);
     if (!account) {

@@ -3,20 +3,69 @@
  */
 
 import http from 'node:http';
-import { URL } from 'node:url';
+import { existsSync, readFileSync } from 'node:fs';
+import { extname, join, resolve } from 'node:path';
+import { fileURLToPath, URL } from 'node:url';
 import { ManifestValidationError } from './manifest.mjs';
 import { CryptoSecurityError } from './crypto.mjs';
 import { StoreRegistryError, StoreRegistryService } from './service.mjs';
 import { StoreRegistryStore } from './store.mjs';
 
 const MAX_BODY_BYTES = 2 * 1024 * 1024; // 2 MB
+const DEFAULT_WEB_ROOT = resolve(fileURLToPath(new URL('../../../apps/web', import.meta.url)));
+
+const STATIC_ASSETS = new Map([
+  ['/', 'index.html'],
+  ['/index.html', 'index.html'],
+  ['/styles.css', 'styles.css'],
+  ['/app.mjs', 'app.mjs'],
+  ['/favicon.svg', 'favicon.svg'],
+]);
+
+const MIME_TYPES = new Map([
+  ['.html', 'text/html; charset=utf-8'],
+  ['.css', 'text/css; charset=utf-8'],
+  ['.mjs', 'application/javascript; charset=utf-8'],
+  ['.js', 'application/javascript; charset=utf-8'],
+  ['.svg', 'image/svg+xml; charset=utf-8'],
+  ['.json', 'application/json; charset=utf-8'],
+]);
+
+function applySecurityHeaders(res, isHtml = false) {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+  res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+  res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=(), payment=()');
+  res.setHeader(
+    'Content-Security-Policy',
+    isHtml
+      ? "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+      : "default-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+  );
+}
 
 function sendJson(res, status, payload) {
+  applySecurityHeaders(res, false);
   const body = JSON.stringify(payload);
   res.writeHead(status, {
     'content-type': 'application/json; charset=utf-8',
     'content-length': Buffer.byteLength(body),
     'cache-control': 'no-store',
+  });
+  res.end(body);
+}
+
+function sendStatic(res, filePath) {
+  const ext = extname(filePath);
+  const contentType = MIME_TYPES.get(ext) ?? 'application/octet-stream';
+  const body = readFileSync(filePath);
+  applySecurityHeaders(res, ext === '.html');
+  res.writeHead(200, {
+    'content-type': contentType,
+    'content-length': body.length,
+    'cache-control': 'no-cache',
   });
   res.end(body);
 }
@@ -54,16 +103,30 @@ function mapError(err) {
   return { status: 500, body: { error: 'INTERNAL_ERROR', message: err?.message ?? 'Unexpected error' } };
 }
 
-export function createStoreRegistryServer({ dbPath = ':memory:', hostRuntimeVersion = '1.0.0' } = {}) {
+export function createStoreRegistryServer({
+  dbPath = ':memory:',
+  hostRuntimeVersion = '1.0.0',
+  webRoot = DEFAULT_WEB_ROOT,
+} = {}) {
   const store = new StoreRegistryStore(dbPath);
   const service = new StoreRegistryService(store, { hostRuntimeVersion });
   const startedAt = Date.now();
+  const resolvedWebRoot = resolve(webRoot);
 
   const server = http.createServer(async (req, res) => {
     try {
       const url = new URL(req.url ?? '/', 'http://127.0.0.1');
       const pathname = url.pathname;
-      const method = req.method ?? 'GET';
+      const method = (req.method ?? 'GET').toUpperCase();
+
+      // Static Web UI (`apps/web/`) via strict allowlist (prevents path traversal)
+      if (method === 'GET' && STATIC_ASSETS.has(pathname)) {
+        const assetFile = STATIC_ASSETS.get(pathname);
+        const fullPath = resolve(join(resolvedWebRoot, assetFile));
+        if (fullPath.startsWith(resolvedWebRoot) && existsSync(fullPath)) {
+          return sendStatic(res, fullPath);
+        }
+      }
 
       // GET /healthz
       if (method === 'GET' && pathname === '/healthz') {
@@ -222,6 +285,16 @@ export function createStoreRegistryServer({ dbPath = ':memory:', hostRuntimeVers
           version: url.searchParams.get('version'),
         });
         return sendJson(res, 200, detail);
+      }
+
+      // GET /v1/official/accounts
+      if (method === 'GET' && pathname === '/v1/official/accounts') {
+        const results = service.listOfficialAccounts({
+          lifecycleState: url.searchParams.get('lifecycle_state'),
+          accountType: url.searchParams.get('account_type'),
+          q: url.searchParams.get('q') ?? '',
+        });
+        return sendJson(res, 200, results);
       }
 
       // POST /v1/official/accounts
