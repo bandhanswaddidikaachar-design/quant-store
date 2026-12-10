@@ -1,0 +1,16 @@
+{
+  "name": "@quant-store/store-registry",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency Node 24 ESM service for QuantStore Mini-App Catalogue, Ed25519 Verification, Review Queue, L1-L4 CRL Feed & QuantOfficial Registry",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node --test tests/store-registry.test.mjs"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@quant-os/quant-store",
+  "version": "0.1.0",
+  "description": "QuantStore Mini-App & MCP Skills Catalogue, Ed25519 Verification, L1-L4 CRL & QuantOfficial Verified Accounts Registry",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node services/store-registry/src/index.mjs",
+    "test": "node --test services/store-registry/tests/store-registry.test.mjs"
+  }
+}

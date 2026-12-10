@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "quant-store",
+  "wave": "W3",
+  "role": "QuantStore — Mini-App & MCP Skills Marketplace, Ed25519 Bundle Verification, Review Queue, L1-L4 CRL Feed & QuantOfficial Verified Accounts Registry",
+  "standalone": true,
+  "defaultBranch": "main",
+  "license": "MIT",
+  "adr": [
+    "ADR-011",
+    "ADR-023",
+    "ADR-027",
+    "ADR-030",
+    "ADR-031"
+  ],
+  "domains": [
+    "store.quantrinity.in",
+    "official.quantrinity.in"
+  ],
+  "ports": {
+    "store-registry": 4330
+  },
+  "databases": [
+    "quant_store"
+  ],
+  "natsPrefix": "quant.store",
+  "mcpEndpoint": "/mcp",
+  "boundaries": {
+    "identity": "quant-mail/QuantID OIDC PKCE",
+    "trustAuthority": "QuantTrust KYC / risk scoring (fail-closed, never auto-approved)",
+    "runtimeConsumer": "quant-chat QuantMiniBroker (manifest v1 + Ed25519 JWS + GET /v1/crl)",
+    "inference": "https://ai.quantrinity.in/v1",
+    "consumerUiInsideQuantPlatform": false
+  },
+  "upstreams": [
+    {
+      "repo": "didi/dimina",
+      "license": "Apache-2.0",
+      "pattern": "interop-contract"
+    },
+    {
+      "repo": "panva/node-oidc-provider",
+      "license": "MIT",
+      "pattern": "contract-consumer"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+QuantStore (quantrinitylab/quant-store) — Third-Party Notices
+==============================================================
+
+Copyright (c) 2026 Quantrinity Labs
+
+This repository is licensed under the MIT License (see LICENSE). It is built
+as a standalone repository strictly outside quant-platform (ADR-031) and
+consumes only published @quant/* spine contracts (QuantID OIDC PKCE, QuantTrust
+KYC verification authority, QuantPay webhook entitlements) and interoperates
+over HTTP/JSON + Ed25519 JWS + CRL with quant-chat's QuantMiniBroker.
+
+Upstream & Contract Interoperability References (100% Permissive — MIT / Apache-2.0)
+------------------------------------------------------------------------------------
+1. didi/dimina (Interop Contract Reference)
+   - License: Apache-2.0
+   - Role: Runtime sandbox target hosted in quant-chat (QuantMini soft-fork);
+     quant-store aligns manifest.json v1, Ed25519 JWS bundle signatures, and
+     L1-L4 CRL revocation feeds 100% with QuantMiniBroker without vendoring
+     upstream UI or trademarks.
+   - Repository: https://github.com/didi/dimina
+
+2. panva/node-oidc-provider (Identity Contract Reference)
+   - License: MIT
+   - Role: QuantID OIDC Authorization Code + PKCE identity contract consumed
+     across store.read, store.install, studio.app, and official.manage scopes.
+   - Repository: https://github.com/panva/node-oidc-provider
+
+Runtime Dependencies (Zero External npm Packages — ADR-011)
+------------------------------------------------------------
+The services/store-registry service has ZERO runtime npm dependencies and
+executes on Node.js 24 built-in modules only:
+  - node:http    (REST API, discovery, CRL feed, JWKS)    Node.js — MIT
+  - node:sqlite  (WAL persistence store)                  Node.js — MIT
+  - node:crypto  (Ed25519 JWS verification, SHA-256)      Node.js — MIT
+  - node:fs, node:path, node:url                          Node.js — MIT
+Node.js is Copyright Node.js contributors, licensed under the MIT License:
+https://github.com/nodejs/node/blob/main/LICENSE
+
+Zero-AGPL & License Firewall Posture (ADR-023)
+----------------------------------------------
+- Strictly zero AGPL / GPL / SSPL / BSL / RSAL / EUPL code is linked, vendored,
+  or shipped in this repository.
+- openimsdk/openim-sdk-core (AGPL-3.0), MinIO (AGPL/BSL), Grafana (AGPL-3.0),
+  Redis >= 7.4 (RSAL/SSPL), and commercial ee/ directories are strictly
+  prohibited and blocked by CI license-firewall enforcement.
