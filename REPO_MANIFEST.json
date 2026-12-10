@@ -18,7 +18,7 @@
     "official.quantrinity.in"
   ],
   "ports": {
-    "store-registry": 4330
+    "store-registry": 4331
   },
   "databases": [
     "quant_store"

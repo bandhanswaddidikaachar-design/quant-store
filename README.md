@@ -43,11 +43,11 @@ PENDING_KYC ──(QuantTrust >= basic/business/gov, score >= 0.7)──▶ VERI
 # Run full test suite (Node.js 24+)
 node --test services/store-registry/tests/store-registry.test.mjs
 
-# Start local HTTP registry server (default port 4330, SQLite WAL)
+# Start local HTTP registry server (default port 4331, SQLite WAL)
 STORE_DB_PATH=./.data/quant-store.sqlite node services/store-registry/src/index.mjs
 ```
 
-## HTTP Endpoints (`store-registry` `:4330`)
+## HTTP Endpoints (`store-registry` `:4331`)
 
 | Method & Path | Description |
 |---|---|
